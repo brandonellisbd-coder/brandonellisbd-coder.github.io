@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bards of the Melodic Realm</title>
+<meta name="claude:search" content="The website for Bards of the Melodic Realm, a free music role-playing game for band, orchestra and choir students. Visitors drag a divider to compare the 2D and 3D versions, open either one, try a few music questions, and see the map, chapters and instruments. Bright game art with a pixel side and a wooden 3D side.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A free music adventure for band, orchestra and choir students. Play it in your browser, in 2D or 3D.">
+<meta property="og:title" content="Bards of the Melodic Realm">
+<meta property="og:description" content="A free music adventure for band, orchestra and choir students. Play it in your browser, in 2D or 3D.">
+<meta property="og:image" content="https://brandonellisbd-coder.github.io/img/share.jpg">
+<meta name="theme-color" content="#4a302a">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Site"><a href="#realm">The realm</a><a href="credits.html">Credits</a></nav>
+
+<header class="top" id="top">
+  <img class="pic" src="img/village-2d.webp" width="1600" height="900" alt="The town square of Cadence Hollow in the 2D game, drawn in pixel art">
+  <img class="pic three" src="img/village-3d.webp" width="1600" height="900" alt="The same town square in the 3D game">
+  <input id="cut" type="range" min="0" max="100" value="50" aria-label="Slide to compare the 2D and 3D versions">
+  <div class="cut"></div>
+  <h1>Bards of the Melodic Realm</h1>
+</header>
+
+<main>
+<section class="pick" aria-label="Choose a version">
+  <div class="a">
+    <a class="btn" href="https://brandonellisbd-coder.github.io/bmr-web-test/">Play in 2D</a>
+    <p>Pixel art, seen from above. The original version, and the lighter one to run.</p>
+  </div>
+  <div class="b">
+    <a class="btn" href="https://brandonellisbd-coder.github.io/bmr-3d-web-test/">Play in 3D</a>
+    <p>The same adventure with a camera behind your hero. It runs best on a newer phone or computer.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in duo">
+    <div>
+      <h2>Answer the question, land the hit</h2>
+      <p class="lead">The king’s seven daughters are missing, and each one guards a musical mode. Pick your instrument, gather a band of traveling musicians, and go after them.</p>
+      <p class="lead">Every attack is a music question. Harder questions hit harder, and a wrong answer comes with an explanation. Between battles you’ll solve scale puzzles, tap rhythms and explore each town.</p>
+      <p class="lead">Try a round. These questions are from the game.</p>
+    </div>
+    <div class="quiz" id="quiz">
+      <img src="img/battle.webp" alt="The hero, trumpet in hand, faces a rat and a spider">
+      <div class="hp"><span>Rat</span><i><b id="hp"></b></i></div>
+      <form><fieldset><legend id="ask"></legend><div id="opts"></div></fieldset></form>
+      <div class="say" aria-live="polite" id="say"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band journey" id="realm">
+  <div class="in">
+    <h2>Twelve chapters across the realm</h2>
+    <p class="lead">Each land teaches something new, from the major scale to all seven modes.</p>
+    <img class="map" src="img/map.webp" width="1600" height="1200" loading="lazy" alt="Map of the Melodic Realm, from Cadence Hollow in the northwest to Crescendo Keep in the northeast">
+    <ol class="stops" id="stops"></ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Play as your own instrument</h2>
+    <p class="lead">Choose from 18 band instruments, four strings and four voice parts. Your hero carries it, and the questions cover its fingerings, sound and care.</p>
+    <ul class="kit" id="kit"></ul>
+  </div>
+</section>
+
+<section class="band know">
+  <div class="in">
+    <h2>Before you start</h2>
+    <dl class="facts">
+      <div><dt>It’s free</dt><dd>There’s nothing to install, no account to make, and no ads.</dd></div>
+      <div><dt>Where it runs</dt><dd>In a web browser, with a keyboard, a mouse or a touchscreen. The first load takes a little while.</dd></div>
+      <div><dt>Your hero is saved on your device</dt><dd>Come back in the same browser to keep going. The 2D and 3D versions keep separate heroes.</dd></div>
+      <div><dt>It’s still being tested</dt><dd>You can play the whole story, but expect a few rough edges and some changes along the way.</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer><div class="in"><span>Bards of the Melodic Realm, created by Brandon Ellis</span><a href="credits.html">Credits and thank-yous</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+$('cut').addEventListener('input',e=>$('top').style.setProperty('--cut',e.target.value+'%'));
+
+const STOPS=[
+ ['Cadence Hollow','Ionian, the major scale'],
+ ['The Scorched Staves','Lydian'],
+ ['Crumhorn Spire','Phrygian'],
+ ['Resonance Bay','Mixolydian'],
+ ['Metro-Gnome','Rhythm and tempo'],
+ ['Crescendo Keep','Dynamics'],
+ ['Forte Outpost','Dorian'],
+ ['The Hollow Rest','Locrian'],
+ ['The Frostcanon Warrens','Aeolian, the natural minor scale'],
+ ['The Return to Cadence Hollow','Ionian again, and playing together'],
+ ['The Road to Crescendo Keep','All seven modes'],
+ ['Battle of the Bards!','Everything you’ve learned']];
+$('stops').innerHTML=STOPS.map(([n,t],i)=>`<li><small>Chapter ${i+1}</small><b>${n}</b>${t}</li>`).join('');
+
+// in the order of the pictures in img/instruments.webp
+const KIT='Flute,Piccolo,Oboe,English horn,Clarinet,Bass clarinet,Bassoon,Alto sax,Tenor sax,Bari sax,Trumpet,French horn,Trombone,Euphonium,Tuba,Snare drum,Marching bells,Key-tar,Violin,Viola,Cello,Double bass,Soprano alto tenor or bass voice'.split(',');
+$('kit').innerHTML=KIT.map((n,i)=>`<li><i style="background-position:${-80*i}px 0"></i>${n.replace('Soprano alto tenor','Soprano, alto, tenor')}</li>`).join('');
+
+// question, answers, right answer, explanation, damage
+const QS=[
+ ['What does a fermata tell you to do?',['Hold it longer','Play it shorter','Rest for a beat','Play it louder'],0,'A fermata means to hold the note or rest longer. The conductor decides how long.',30],
+ ['How many beats does a dotted half note get in 4/4?',['2 1/2','3','4','2'],1,'A half note (2 beats) plus half its value (1 beat) equals 3 beats.',40],
+ ['What does ritardando (rit.) mean?',['Gradually slow down','Go back to the old speed','Gradually speed up','Hold the last note'],0,'Ritardando means gradually slowing down.',30],
+ ['Which set of notes spells the F Ionian (major) scale?',['F G A♭ B♭ C D E♭ F','F G A B♭ C D E F','F G A B C D E F','F G A B♭ C D E♭ F'],1,'F Ionian (major) is F G A B♭ C D E F.',40],
+ ['What does a crescendo mean?',['Get slower','Get softer','Get faster','Get louder'],3,'Crescendo means gradually louder.',30]];
+let at=0,hp=100;
+function ask(){
+  const [q,o]=QS[at];
+  $('ask').textContent=q;$('say').textContent='';$('hp').style.width=hp+'%';
+  $('opts').innerHTML=o.map((t,i)=>`<button type="button" data-i="${i}">${'ABCD'[i]}) ${t}</button>`).join('');
+}
+$('opts').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const [,,right,why,dmg]=QS[at],i=+b.dataset.i,ok=i===right,all=[...$('opts').children];
+  all.forEach(x=>x.disabled=true);all[right].classList.add('right');if(!ok)b.classList.add('wrong');
+  if(ok)hp=Math.max(0,hp-dmg);
+  $('hp').style.width=hp+'%';
+  $('say').textContent=(hp===0?'The rat is beaten! ':ok?'A hit! ':'It misses. ')+why;
+  const n=document.createElement('button');n.type='button';n.className='next';n.textContent=hp===0?'Fight again':'Next question';
+  n.onclick=()=>{if(hp===0)hp=100;at=(at+1)%QS.length;ask();$('opts').firstChild.focus()};
+  $('say').append(document.createElement('br'),n);
+});
+ask();
+}
+</script>
+</body>
+</html>
