@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contact us: Bards of the Melodic Realm</title>
+<meta name="claude:search" content="Contact page for the music role-playing game Bards of the Melodic Realm: a short message form with a topic, a message and an optional email address for a reply.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Send a message to the people who make Bards of the Melodic Realm.">
+<meta name="theme-color" content="#4a302a">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Site"><a href="index.html">Home</a><a href="credits.html">Credits</a><a href="contact.html" aria-current="page">Contact</a></nav>
+<header class="marquee"><img src="img/cover.webp" width="1600" height="900" alt="Four young bards and a white dove by the fountain in Cadence Hollow"><h1>Contact us</h1></header>
+
+<main>
+<section class="band">
+  <div class="in write">
+    <div>
+      <h2>Send us a message</h2>
+      <p class="lead">Found a bug, spotted a question that seems wrong, or want to use the game with your class? Tell us here. A person reads every message.</p>
+      <p class="lead">Stuck on something in the game? The Help button in the corner answers common questions right away.</p>
+    </div>
+    <form id="contact" class="letter" novalidate>
+      <label for="topic">What is it about?</label>
+      <select id="topic" name="topic">
+        <option>I need help with the game</option>
+        <option>I found a bug</option>
+        <option>A music question looks wrong</option>
+        <option>I’m a teacher</option>
+        <option>Something else</option>
+      </select>
+      <label for="message">Your message</label>
+      <textarea id="message" name="message" rows="7" maxlength="3000" required aria-describedby="note"></textarea>
+      <label for="email">Your email address, if you’d like a reply <small>(optional)</small></label>
+      <input id="email" name="email" type="email" maxlength="200" autocomplete="email" aria-describedby="kids">
+      <p id="kids"><b>Under 13?</b> Leave the email box empty and don’t write your full name or school. If you need a reply, ask a parent or teacher to write to us.</p>
+      <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <button type="submit">Send message</button>
+      <p id="note" class="note" role="status"></p>
+      <p class="fine">Your message and email address are used only to read and answer what you sent.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="in"><span>Bards of the Melodic Realm</span><a href="index.html">Back to the game</a></div></footer>
+
+<script>
+{
+// The web address of the mail script (contact-form.gs). It passes messages on without showing where they go.
+const SEND_TO='https://script.google.com/macros/s/AKfycbzktSkiApATu9tyuBvnBSf2m-TO2OFusl9hrAGoCqfHW6ydQIcBF8YaUqt6mddos1In/exec';
+
+const form=document.getElementById('contact'),note=document.getElementById('note'),button=form.querySelector('button');
+try{const q=sessionStorage.getItem('bmr-question');if(q){form.message.value=q;sessionStorage.removeItem('bmr-question')}}catch{}
+function tell(text,bad){note.textContent=text;note.classList.toggle('bad',!!bad)}
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const message=form.message.value.trim(),email=form.email.value.trim();
+  form.message.removeAttribute('aria-invalid');form.email.removeAttribute('aria-invalid');
+  if(!message){tell('Please write a message first.',true);form.message.setAttribute('aria-invalid','true');form.message.focus();return}
+  if(email&&!form.email.checkValidity()){tell('That email address doesn’t look right. Fix it, or leave the box empty.',true);form.email.setAttribute('aria-invalid','true');form.email.focus();return}
+  button.disabled=true;tell('Sending…');
+  try{
+    if(!SEND_TO)throw 0;
+    const r=await fetch(SEND_TO,{method:'POST',credentials:'omit',body:JSON.stringify({topic:form.topic.value,message,email,website:form.website.value})});
+    if(!(await r.json()).ok)throw 0;
+    form.reset();tell('Your message was sent. Thank you!'+(email?' We’ll reply by email.':''));
+  }catch{tell('Your message wasn’t sent. It’s still here, so please try again in a little while.',true)}
+  button.disabled=false;
+});
+}
+</script>
+<script src="help.js"></script>
+</body>
+</html>
